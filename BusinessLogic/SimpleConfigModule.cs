@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using DataAccessLayer;
+using Model;
+using Ninject.Modules;
+
+namespace BusinessLogic
+{
+    public class SimpleConfigModule : NinjectModule
+    {
+        public override void Load()
+        {
+            Bind<IRepository<Figure>>().To<EntityRepository<Figure>>().InSingletonScope();
+
+            Bind<IBusinessLogic>().To<BusinessLogic>();
+            Bind<ILogic>().To<Logic>();
+        }
+    }
+}

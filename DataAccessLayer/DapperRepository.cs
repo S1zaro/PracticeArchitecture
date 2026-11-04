@@ -13,7 +13,7 @@ namespace DataAccessLayer
     public class DapperRepository<T> : IRepository<T> where T: IDomainObject
     {
         private string connectionString = "Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\jarri\\source\\repos\\Model\\DataAccessLayer\\Database1.mdf;Integrated Security=True";
-        public void Create(T obj) 
+        public void Create(T obj)
         {
             using (IDbConnection db = new SqlConnection(connectionString))
             {

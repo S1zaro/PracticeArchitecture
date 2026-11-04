@@ -18,28 +18,33 @@ namespace WinForms
         {
             this.logic = logic;
             InitializeComponent();
-            UniverseBox.Items.AddRange(logic.ReadUniverse().Skip(1).ToArray());
+            UniverseBox.Items.AddRange(logic.GetData().ReadUniverse().ToArray());
+        }
+
+        private void CreateFigure()
+        {
+            try
+            {
+                logic.FigureAdd(NameBox.Text, UniverseBox.Text, SeriesBox.Text, CharacterBox.Text);
+
+                this.Close();
+
+            }
+            catch (ArgumentException)
+            {
+                MessageBox.Show("Имя занято");
+            }
         }
 
         private void CreateButton_Click(object sender, EventArgs e)
         {
-            if (NameBox.Text == "" || UniverseBox.Text == "" || CharacterBox.Text == "" || SeriesBox.Text == "")
+            if (String.IsNullOrWhiteSpace(NameBox.Text) || String.IsNullOrWhiteSpace(UniverseBox.Text) || String.IsNullOrWhiteSpace(CharacterBox.Text) || String.IsNullOrWhiteSpace(SeriesBox.Text))
             {
                 MessageBox.Show("Для создания фигурки нужно заполнить все поля");
             }
             else
             {
-                try
-                {
-                    logic.FigureAdd(NameBox.Text, UniverseBox.Text, SeriesBox.Text, CharacterBox.Text);
-                    
-                    this.Close();
-
-                }
-                catch (ArgumentException)
-                {
-                    MessageBox.Show("Имя занято");
-                }
+                CreateFigure();
 
             }
         }

@@ -16,33 +16,43 @@ namespace WinForms
         public UpdateForm(int index, Logic logic)
         {
             this.logic = logic;
-            FigureToUpadte = this.logic.ReadFigures()[index];
             InitializeComponent();
+            FigureToUpadte = this.logic.ReadFigures()[index];
+            UniverseBox.Items.AddRange(logic.GetData().ReadUniverse().ToArray());
+            InitializeFigure();
+
+        }
+
+        private void InitializeFigure()
+        {
             NameBox.Text = FigureToUpadte.Name;
             CharacterBox.Text = FigureToUpadte.Character;
             SeriesBox.Text = FigureToUpadte.Series;
             UniverseBox.Text = FigureToUpadte.Universe;
-            UniverseBox.Items.AddRange(logic.ReadUniverse().Skip(1).ToArray());
             UniverseBox.SelectedItem = UniverseBox.Text;
         }
 
+        private void UpdateFigure()
+        {
+            try
+            {
+                logic.FigureUpdate(FigureToUpadte.Id, NameBox.Text, UniverseBox.Text, SeriesBox.Text, CharacterBox.Text, FigureToUpadte.Price);
+                this.Close();
+            }
+            catch (ArgumentException)
+            {
+                MessageBox.Show("Данное название фигурки уже существует, введите другое");
+            }
+        }
         private void SaveButton_Click(object sender, EventArgs e)
         {
-            if (NameBox.Text == "" || UniverseBox.Text == "" || CharacterBox.Text == "" || SeriesBox.Text == "")
+            if (String.IsNullOrWhiteSpace(NameBox.Text) || String.IsNullOrWhiteSpace(UniverseBox.Text) || String.IsNullOrWhiteSpace(CharacterBox.Text) || String.IsNullOrWhiteSpace(SeriesBox.Text))
             {
                 MessageBox.Show("Для изменения фигурки нужно заполнить все поля");
             }
             else
             {
-                try
-                {
-                    logic.FigureUpdate(FigureToUpadte.Id, NameBox.Text, UniverseBox.Text, SeriesBox.Text, CharacterBox.Text, FigureToUpadte.Price);
-                    this.Close();
-                }
-                catch (ArgumentException)
-                {
-                    MessageBox.Show("Данное название фигурки уже существует, введите другое");
-                }
+                UpdateFigure();
 
             }
         }

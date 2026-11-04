@@ -19,15 +19,14 @@ namespace Model
         public string Character { get; set; }
         public decimal Price { get; set; }
 
-        
+
         public Figure()
         {
 
         }
        
-        public Figure(int id, string name, string universe, string series, string character, decimal price)
+        public Figure(string name, string universe, string series, string character, decimal price)
         {
-            Id = id;
             Name = name;
             Universe = universe;
             Series = series;

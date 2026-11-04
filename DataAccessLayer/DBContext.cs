@@ -13,8 +13,11 @@ namespace DataAccessLayer
     {
         public DbSet<Figure> Figures { get; set; }
 
+        
         public DBContext() : base ("Data Source=(LocalDB)\\MSSQLLocalDB;AttachDbFilename=C:\\Users\\jarri\\source\\repos\\Model\\DataAccessLayer\\Database1.mdf;Integrated Security=True")
-        { }
+        {
+
+        }
 
     }
 }

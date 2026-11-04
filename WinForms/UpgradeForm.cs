@@ -16,8 +16,20 @@ namespace WinForms
         {
             InitializeComponent();
             this.logic = logic;
+            InitializeList();
+            ChangeBar();
+        }
+
+        private void ChangeBar()
+        {
+            decimal chance = logic.GetData().CalcChance(CoefBox.Value) * 100;
+            ChanceBar.Value = (int)chance;
+        }
+
+        private void InitializeList()
+        {
             ListUpgradeFigure.Items.Clear();
-            foreach (var figure in this.logic.ReadFigures())
+            foreach (var figure in logic.ReadFigures())
             {
                 ListViewItem item = new ListViewItem(figure.Id.ToString());
                 item.SubItems.Add(figure.Name);
@@ -28,15 +40,11 @@ namespace WinForms
                 item.Tag = figure;
                 ListUpgradeFigure.Items.Add(item);
             }
-            decimal chance = (decimal)0.85 / CoefBox.Value * 100;
-            ChanceBar.Value = (int)chance;
         }
-
 
         private void CoefBox_ValueChanged(object sender, EventArgs e)
         {
-            decimal chance = (decimal)0.85 / CoefBox.Value * 100;
-            ChanceBar.Value = (int)chance;
+            ChangeBar();
             if (ListUpgradeFigure.SelectedItems.Count > 0)
             {
                 var item = ListUpgradeFigure.SelectedItems[0].Tag;

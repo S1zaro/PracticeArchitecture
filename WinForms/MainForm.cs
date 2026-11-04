@@ -1,57 +1,39 @@
 using BusinessLogic;
 using Model;
+using Ninject;
+
 
 namespace WinForms
 {
     public partial class MainForm : Form
     {
-        private Logic logic = new Logic();
+
+
+        private Logic logic;
+
         public MainForm()
         {
+            IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
+            logic = ninjectKernel.Get<Logic>();
             InitializeComponent();
-            SortBox.Items.AddRange(logic.ReadGroupList());
+            SortBox.Items.AddRange(logic.GetData().ReadGroupList());
             SortBox.SelectedItem = SortBox.Items[0];
             UpdateMainForm();
         }
 
 
-        private void UpdateMainForm()
+        private void InitializeSumCollec()
         {
-            
             Dictionary<string, decimal> sumList = logic.SumCollectionFigure();
-            if (sumList.ContainsKey("Marvel"))
-            {
-                SumMarvelBox.Text = sumList["Marvel"].ToString() + "$";
-            }
-            else
-            {
-                SumMarvelBox.Text = "0$";
-            }
-            if (sumList.ContainsKey("DC"))
-            {
-                SumDCBox.Text = sumList["DC"].ToString() + "$";
-            }
-            else
-            {
-                SumDCBox.Text = "0$";
-            }
-            if (sumList.ContainsKey("Anime"))
-            {
-                SumAnimeBox.Text = sumList["Anime"].ToString() + "$";
-            }
-            else
-            {
-                SumAnimeBox.Text = "0$";
-            }
-            if (sumList.ContainsKey("Game"))
-            {
-                SumGameBox.Text = sumList["Game"].ToString() + "$";
-            }
-            else
-            {
-                SumGameBox.Text = "0$";
-            }
             SumAllBox.Text = sumList.Sum(i => i.Value).ToString() + "$";
+            SumMarvelBox.Text = sumList["Marvel"].ToString() + "$";
+            SumDCBox.Text = sumList["DC"].ToString() + "$";
+            SumAnimeBox.Text = sumList["Anime"].ToString() + "$";
+            SumGameBox.Text = sumList["Game"].ToString() + "$";
+        }
+
+        private void InitializeList()
+        {
             listFigure.Items.Clear();
             if (SortBox.Text == "")
             {
@@ -89,6 +71,11 @@ namespace WinForms
                     }
                 }
             }
+        }
+        private void UpdateMainForm()
+        {
+            InitializeSumCollec();
+            InitializeList();
 
         }
         private void CreateButton_Click(object sender, EventArgs e)
