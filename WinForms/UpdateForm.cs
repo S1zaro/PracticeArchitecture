@@ -11,9 +11,9 @@ namespace WinForms
 {
     public partial class UpdateForm : Form
     {
-        private Logic logic;
+        private ILogic logic;
         private Figure FigureToUpadte;
-        public UpdateForm(int index, Logic logic)
+        public UpdateForm(int index, ILogic logic)
         {
             this.logic = logic;
             InitializeComponent();

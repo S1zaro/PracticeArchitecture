@@ -14,7 +14,7 @@ namespace BusinessLogic
         public override void Load()
         {
             Bind<IRepository<Figure>>().To<EntityRepository<Figure>>().InSingletonScope();
-
+            Bind<FigureLogicData>().To<FigureLogicData>().InSingletonScope();
             Bind<IBusinessLogic>().To<BusinessLogic>();
             Bind<ILogic>().To<Logic>();
         }

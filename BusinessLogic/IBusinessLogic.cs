@@ -15,14 +15,14 @@ namespace BusinessLogic
         /// </summary>
         /// <param name="groupValue">параметр группировки</param>
         /// <returns>Словарь с группами</returns>
-        Dictionary<string, List<Figure>> GroupFigure(string groupValue);
+        Dictionary<string, List<Figure>> GroupFigureBusiness(string groupValue);
 
 
         /// <summary>
         /// Метод рассчитывающий стоимость коллекции фигурок
         /// </summary>
         /// <returns>словарь с стоимостью фигурок по вселенным</returns>
-        Dictionary<string, decimal> SumCollectionFigure(FigureLogicData data);
+        Dictionary<string, decimal> SumCollectionFigureBusiness();
 
 
         /// <summary>
@@ -31,7 +31,7 @@ namespace BusinessLogic
         /// <param name="id">ID фигурки</param>
         /// <param name="coef">коэффицент улучшения цены</param>
         /// <returns>результат улучшения(выигрыш,проигрыш)</returns>
-        bool UpgradeFigure(int id, decimal coef, bool flag);
+        bool UpgradeFigureBusiness(int id, decimal coef, bool flag);
 
     }
 }

@@ -11,8 +11,8 @@ namespace WinForms
 {
     public partial class UpgradeForm : Form
     {
-        private Logic logic;
-        public UpgradeForm(Logic logic)
+        private ILogic logic;
+        public UpgradeForm(ILogic logic)
         {
             InitializeComponent();
             this.logic = logic;

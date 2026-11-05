@@ -10,8 +10,10 @@ namespace BusinessLogic
 {
     public class BusinessLogic : IBusinessLogic
     {
-        private IRepository<Figure> Repository;
-        public Dictionary<string, List<Figure>> GroupFigure(string groupValue)
+        private IRepository<Figure> Repository { get; set; }
+
+        private FigureLogicData Data { get; set; }
+        public Dictionary<string, List<Figure>> GroupFigureBusiness(string groupValue)
         {
             switch (groupValue)
             {
@@ -24,10 +26,10 @@ namespace BusinessLogic
             }
         }
 
-        public Dictionary<string, decimal> SumCollectionFigure(FigureLogicData data)
+        public Dictionary<string, decimal> SumCollectionFigureBusiness()
         {
             Dictionary<string, decimal> sumDic = Repository.ReadAll().ToList().GroupBy(i => i.Universe).ToDictionary(k => k.Key, k => k.Sum(s => s.Price));
-            foreach (string univ in data.ReadUniverse())
+            foreach (string univ in Data.ReadUniverse())
             {
                 if (!sumDic.ContainsKey(univ))
                 {
@@ -37,7 +39,7 @@ namespace BusinessLogic
             return sumDic;
         }
 
-        public bool UpgradeFigure(int id, decimal coef, bool flag)
+        public bool UpgradeFigureBusiness(int id, decimal coef, bool flag)
         {
             Figure figureUpgrade = Repository.ReadById(id);
             if (flag)
@@ -52,9 +54,10 @@ namespace BusinessLogic
                 return false;
             }
         }
-        public BusinessLogic(IRepository<Figure> repository)
+        public BusinessLogic(IRepository<Figure> repository, FigureLogicData data)
         {
             Repository = repository;
+            Data = data;
         }
     }
 }

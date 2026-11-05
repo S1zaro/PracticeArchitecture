@@ -13,8 +13,8 @@ namespace WinForms
     {
 
 
-        private Logic logic;
-        public AddForm(Logic logic)
+        private ILogic logic;
+        public AddForm(ILogic logic)
         {
             this.logic = logic;
             InitializeComponent();

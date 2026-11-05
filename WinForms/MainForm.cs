@@ -9,12 +9,12 @@ namespace WinForms
     {
 
 
-        private Logic logic;
+        private ILogic logic;
 
         public MainForm()
         {
             IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
-            logic = ninjectKernel.Get<Logic>();
+            logic = ninjectKernel.Get<ILogic>();
             InitializeComponent();
             SortBox.Items.AddRange(logic.GetData().ReadGroupList());
             SortBox.SelectedItem = SortBox.Items[0];

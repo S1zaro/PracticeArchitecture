@@ -14,19 +14,22 @@ namespace BusinessLogic
         private IRepository<Figure> Repository { get; set; }
 
         private IBusinessLogic BusinessLogic { get; set; }
-        public Logic(IRepository<Figure> repository, IBusinessLogic businessLogic)
+
+        private FigureLogicData Data { get; set; }
+        public Logic(IRepository<Figure> repository, IBusinessLogic businessLogic, FigureLogicData data)
         {
             Repository = repository;
             BusinessLogic = businessLogic;
+            Data = data;
         }
 
-        private FigureLogicData data = new FigureLogicData();
+        
 
 
         
         public FigureLogicData GetData()
         {
-            return data;
+            return Data;
         }
 
         
@@ -90,18 +93,18 @@ namespace BusinessLogic
         
         public Dictionary<string,List<Figure>> GroupFigure(string groupValue)
         {
-            return BusinessLogic.GroupFigure(groupValue);
+            return BusinessLogic.GroupFigureBusiness(groupValue);
         }
 
         
         public Dictionary<string, decimal> SumCollectionFigure()
         {
-            return BusinessLogic.SumCollectionFigure(data);
+            return BusinessLogic.SumCollectionFigureBusiness();
         }
 
         public bool UpgradeFigure(int id, decimal coef)
         {
-            return BusinessLogic.UpgradeFigure(id, coef, (decimal)rnd.NextDouble() <= data.CalcChance(coef));
+            return BusinessLogic.UpgradeFigureBusiness(id, coef, (decimal)rnd.NextDouble() <= Data.CalcChance(coef));
         }
 
         

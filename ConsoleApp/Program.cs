@@ -35,7 +35,7 @@ namespace ConsoleApp
                 return true;
             }
         }
-        
+
         static void Main(string[] args)
         {
             IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
