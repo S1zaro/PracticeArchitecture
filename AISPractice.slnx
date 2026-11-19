@@ -3,5 +3,7 @@
   <Project Path="ConsoleApp/ConsoleApp.csproj" Id="e89b3afd-ae25-430e-a7c4-f3db74dd7911" />
   <Project Path="DataAccessLayer/DataAccessLayer.csproj" Id="bd98b14b-06f5-4a6f-a83f-acce80239ca8" />
   <Project Path="Model/Model.csproj" Id="4cdf526a-ca5e-4363-bd22-1255bdbb15b0" />
+  <Project Path="Presenter/Presenter.csproj" Id="80441505-326b-4358-8f0f-304dfac558a8" />
+  <Project Path="Shared/Shared.csproj" Id="f4f13f1e-17c9-4f28-99d1-39c6032027ed" />
   <Project Path="WinForms/WinForms.csproj" />
 </Solution>

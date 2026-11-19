@@ -1,14 +1,16 @@
-﻿using Model;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Model;
 
 namespace BusinessLogic
 {
-    public interface ILogic
+    public interface ILogic<T> where T : class
     {
+        event Action<IEnumerable<T>> DataChanged;
+
         /// <summary>
         /// Метод возвращающий конфиг с данными для фигурок
         /// </summary>
@@ -51,7 +53,7 @@ namespace BusinessLogic
         /// <param name="newPrice">Новая цена фигурки</param>
         void FigureUpdate(int Id, string newName, string newUniverse, string newSeries, string newCharacter, decimal newPrice);
 
-       
+
         /// <summary>
         /// Метод вызывающий бизнес-функцию для группировки фигурок по значению
         /// </summary>

@@ -16,7 +16,7 @@ namespace BusinessLogic
             Bind<IRepository<Figure>>().To<EntityRepository<Figure>>().InSingletonScope();
             Bind<FigureLogicData>().To<FigureLogicData>().InSingletonScope();
             Bind<IBusinessLogic>().To<BusinessLogic>();
-            Bind<ILogic>().To<Logic>();
+            Bind<ILogic<Figure>>().To<Logic<Figure>>();
         }
     }
 }

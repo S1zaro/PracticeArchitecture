@@ -8,8 +8,11 @@ using DataAccessLayer;
 
 namespace BusinessLogic
 {
-    public class Logic : ILogic
+    public class Logic<T> : ILogic<T> where T : class
     {
+
+        public event Action<IEnumerable<T>> DataChanged;
+
         private static Random rnd = new Random();
         private IRepository<Figure> Repository { get; set; }
 
