@@ -3,9 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Web.Mvc;
 using DataAccessLayer;
 using Model;
 using Ninject.Modules;
+using WindowsForms;
+using System.Windows.Forms;
 
 namespace BusinessLogic
 {

@@ -1,27 +1,43 @@
-using BusinessLogic;
 using Model;
 using Ninject;
+using Shared;
 
 
 namespace WinForms
 {
-    public partial class MainForm : Form
+    public partial class MainForm : Form, IView
     {
 
+        public event Action AddDataEvent;
 
-        private ILogic logic;
-
+        public event Action DeleteDataEvent;
         public MainForm()
         {
-            IKernel ninjectKernel = new StandardKernel(new SimpleConfigModule());
-            logic = ninjectKernel.Get<ILogic>();
             InitializeComponent();
             SortBox.Items.AddRange(logic.GetData().ReadGroupList());
             SortBox.SelectedItem = SortBox.Items[0];
             UpdateMainForm();
         }
 
+        public void RedrawForm(EntityEventArgs entities)
+        {
 
+        }
+
+        public void showAddForm()
+        {
+
+        }
+
+        public void showUpdateForm()
+        {
+
+        }
+
+        public void showUpgradeForm()
+        {
+
+        }
         private void InitializeSumCollec()
         {
             Dictionary<string, decimal> sumList = logic.SumCollectionFigure();
@@ -80,8 +96,9 @@ namespace WinForms
         }
         private void CreateButton_Click(object sender, EventArgs e)
         {
-            AddForm form = new AddForm(logic);
+            AddForm form = new AddForm();
             form.ShowDialog();
+            AddDataEvent?.Invoke();
             UpdateMainForm();
 
         }

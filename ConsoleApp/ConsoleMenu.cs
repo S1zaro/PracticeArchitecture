@@ -1,7 +1,7 @@
-﻿using BusinessLogic;
-using Model;
+﻿using Shared;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading;
@@ -12,42 +12,35 @@ namespace ConsoleApp
 {
     public static class ConsoleMenu
     {
-        
         /// <summary>
-        /// Метод выводящий список фигурок в консоль
+        /// Метод выводящий список всех фигурко
         /// </summary>
-        /// <param name="logic">экземпляр логики</param>
-        /// <param name="gropText">значение группировки</param>
-        public static void ShowAllFigure(ILogic logic, string gropText)
+        /// <param name="data">DTO-контейнер с списком объектов</param>
+        /// <param name="groupText">значение группировки</param>
+        public static void ShowAllFigure(DataDTO data, string groupText)
         {
-            if (gropText == "")
+
+            Dictionary<string, List<FigureDTO>> list = data.GroupList;
+            foreach (var k in list)
             {
-                foreach (var figure in logic.ReadFigures())
-                {
-                    Console.WriteLine($"({figure.Id}) Название: {figure.Name}, Вселенная: {figure.Universe}, Серия: {figure.Series}, Персонаж: {figure.Character}, Цена: {figure.Price}");
-                }
-            }
-            else
-            {
-                Dictionary<string, List<Figure>> list = logic.GroupFigure(gropText);
-                foreach (var k in list)
+                if (groupText != "")
                 {
                     Console.WriteLine($"========================{k.Key}=========================");
-                    foreach (var v in k.Value)
-                    {
-                        Console.WriteLine($"({v.Id}) Название: {v.Name}, Вселенная: {v.Universe}, Серия: {v.Series}, Персонаж: {v.Character}, Цена: {v.Price}");
-                    }
+                }
+                foreach (var v in k.Value)
+                {
+                    Console.WriteLine($"({v.Id}) Название: {v.Name}, Вселенная: {v.Universe}, Серия: {v.Series}, Персонаж: {v.Character}, Цена: {v.Price}");
                 }
             }
         }
 
 
         /// <summary>
-        /// Метод выводящий главное меню в консоль
+        /// Метод выводящий меню приложения
         /// </summary>
-        /// <param name="logic">экземпляр логики</param>
-        /// <param name="groupText">параметр группировки фигурок</param>
-        public static void Menu(ILogic logic, string groupText)
+        /// <param name="data">DTO-контейнер с списком фигурок</param>
+        /// <param name="groupText">значение группировки</param>
+        public static void Menu(DataDTO data, string groupText)
         {
             Console.Clear();
             Console.WriteLine("Приложение с коллекционными фигурками");
@@ -67,7 +60,7 @@ namespace ConsoleApp
             Console.ResetColor();
             Console.WriteLine("[E]Сброс");
             Console.WriteLine("Ваши фигурки:");
-            ShowAllFigure(logic, $"{groupText}");
+            ShowAllFigure(data,groupText);
             Console.WriteLine();
             Console.WriteLine("=====================================");
             Console.WriteLine("[1] Добавить фигурку");
@@ -83,54 +76,65 @@ namespace ConsoleApp
         /// <summary>
         /// Метод выводящий меню обновления фигурки
         /// </summary>
-        /// <param name="figure">выбранная фигурка</param>
-        public static void UpdateMenu(Figure figure)
+        /// <param name="entity">экземпляр объекта на обновление</param>
+        public static void UpdateMenu(FigureDTO entity)
         {
             Console.Clear();
-            Console.WriteLine($"Ваша фигурка - Название - {figure.Name}, Вселенная - {figure.Universe}, Серия - {figure.Series}, Персонаж - {figure.Character}, Цена - {figure.Price}");
+            Console.WriteLine($"Ваша фигурка - Название - {entity.Name}, Вселенная - {entity.Universe}, Серия - {entity.Series}, Персонаж - {entity.Character}, Цена - {entity.Price}");
             Console.WriteLine("Что вы хотите изменить?");
             Console.WriteLine("[1]Название");
             Console.WriteLine("[2]Вселенная");
             Console.WriteLine("[3]Серия");
             Console.WriteLine("[4]Персонаж");
-            Console.WriteLine("[0]Выход");
         }
+
+
 
         
-
         /// <summary>
-        /// Метод выводящий меню улучшения фигурки
+        /// Метод выводящий меню стоимости коллекции
         /// </summary>
-        /// <param name="logic">экземпляр логики</param>
-        /// <param name="figure">выбранная фигурка</param>
-        /// <param name="coef">коэффицент улучшения</param>
-        public static void UpgradeMenu(ILogic logic, Figure figure, decimal coef)
-        {
-            decimal chance = logic.GetData().CalcChance(coef) * 100;
-            Console.Clear();
-            Console.WriteLine("[W] - увеличить");
-            Console.WriteLine("[S] - уменьшить");
-            Console.WriteLine("Enter - потдвердить");
-            Console.WriteLine($"Множитель - {coef}x");
-            Console.WriteLine($"Шанс - {((int)chance)}%");
-            Console.WriteLine($"Цена фигурки: {figure.Price} -> {figure.Price * coef}");
-        }
-
-        /// <summary>
-        /// Метод выводящий меню стоимости коллекции фигурок
-        /// </summary>
-        /// <param name="sumList">сгруппированый словарь по вселенным</param>
-        public static void SumCollectMenu(Dictionary<string,decimal> sumList)
+        /// <param name="data">DTO-контейнер с словарем содержащий стоимость коллекции</param>
+        public static void SumCollectMenu(DataDTO data)
         {
             Console.Clear();
-            Console.WriteLine($"Общая стоимость вашей коллекции - {sumList.Sum(i => i.Value)}$");
+            Console.WriteLine($"Общая стоимость вашей коллекции - {data.SumCollect.Sum(i => i.Value)}$");
 
-            foreach (var univ in sumList)
+            foreach (var univ in data.SumCollect)
             {
                 Console.WriteLine($"Общая стоимость {univ.Key}-фигурок - {univ.Value}$");
 
             }
             Console.WriteLine("[Esc]Выход");
+        }
+
+
+        /// <summary>
+        /// Метод выводящий меню выбора объекта на обновление
+        /// </summary>
+        /// <param name="data">DTO-контейнер с списком объектов</param>
+        /// <returns>id объекта</returns>
+        public static int UpdateFigureMenu(DataDTO data)
+        {
+            Console.Clear();
+            Console.WriteLine("Выберите фигурку для изменения");
+            ShowAllFigure(data,"");
+            return ConsoleValidate.FigureIndexValid(data);
+        }
+
+
+        /// <summary>
+        /// Метод выводящий меню выбора объекта на удаление
+        /// </summary>
+        /// <param name="data">DTO-контейнер с списком объектов</param>
+        /// <returns>id объекта</returns>
+        public static int DeleteFigureMenu(DataDTO data)
+        {
+            Console.Clear();
+            Console.WriteLine("Выберите Id фигурки на удаление:");
+            ShowAllFigure(data, "");
+            return ConsoleValidate.FigureIndexValid(data);
+
         }
 
     }

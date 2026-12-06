@@ -1,5 +1,4 @@
-﻿using BusinessLogic;
-using Model;
+﻿using Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,52 +9,68 @@ using System.Web.UI.WebControls;
 
 namespace ConsoleApp
 {
-    public class UpgradeConsole
+    public class UpgradeConsole : IUpgradeView
     {
-        private ILogic logic;
-        private ConsoleValidate validate;
-        public UpgradeConsole(ILogic logic, ConsoleValidate validate)
+        public DataDTO Data;
+        public UpgradeConsole(DataDTO data)
         {
-            this.logic = logic;
-            this.validate = validate;
+            Data = data;
         }
 
-        /// <summary>
-        /// Метод улучшения фигурки
-        /// </summary>
-        /// <param name="figure">фигурка</param>
-        public void Upgrade(Figure figure)
+        public event Action<EntityEventArgs> UpgradeButtonClick;
+
+        public event Func<decimal, decimal> ChangeBarEvent;
+
+        public void ShowError(string message)
         {
-            ConsoleMenu.UpgradeMenu(logic, figure, 1.5m);
-            UpgradeChangeCoef(figure,out decimal coef);
-            bool flagUpgrade = logic.UpgradeFigure(figure.Id, coef);
+            Console.WriteLine(message);
+            Thread.Sleep(1000);
+        }
+        public void CloseView()
+        {
             Console.Clear();
-            if (flagUpgrade)
-            {
-                Console.WriteLine("Улучшение прошло успешно!");
-                Thread.Sleep(1000);
-            }
-            else
-            {
-                Console.WriteLine("Улучшение провалено(((");
-                Thread.Sleep(1000);
-            }
-            
         }
 
+        
+
+        public void OpenView()
+        {
+            Console.Clear();
+            Console.WriteLine("Выберите фигурку для улучшения");
+            ConsoleMenu.ShowAllFigure(Data, "");
+            int num = ConsoleValidate.FigureIndexValid(Data);
+            FigureDTO figure = null;
+            foreach (var item in Data.GroupList.Values)
+            {
+                figure = item.Find(i => i.Id == num);
+                if (figure != null)
+                {
+                    break;
+                }
+            }
+            UpgradeViewMenu(figure);
+
+        }
 
         /// <summary>
-        /// Метод для изменения пользователем коэффицента улучшения
+        /// Метод выбора коэффицента улучшения и запуска самого улучшения
         /// </summary>
-        /// <param name="figure">фигурка</param>
-        /// <param name="coef">окончательный коэффицент улучшения</param>
-        public void UpgradeChangeCoef(Figure figure, out decimal coef)
+        /// <param name="figure">объект улучшения</param>
+        public void UpgradeViewMenu(FigureDTO figure)
         {
-            coef = 1.5m;
-            decimal chance = logic.GetData().CalcChance(coef) * 100;
+            decimal coef = 1.5m;
             ConsoleKey key = ConsoleKey.A;
             while (key != ConsoleKey.Enter)
             {
+
+                decimal chance = ChangeBarEvent.Invoke(coef);
+                Console.Clear();
+                Console.WriteLine("[W] - увеличить");
+                Console.WriteLine("[S] - уменьшить");
+                Console.WriteLine("Enter - потдвердить");
+                Console.WriteLine($"Множитель - {coef}x");
+                Console.WriteLine($"Шанс - {((int)chance)}%");
+                Console.WriteLine($"Цена фигурки: {figure.Price} -> {figure.Price * coef}");
                 switch (key)
                 {
                     case ConsoleKey.S:
@@ -75,28 +90,12 @@ namespace ConsoleApp
                     default:
                         break;
                 }
-                ConsoleMenu.UpgradeMenu(logic, figure, coef);
-                chance = logic.GetData().CalcChance(coef) * 100;
 
                 key = Console.ReadKey(true).Key;
             }
+            EntityEventArgs args = new EntityEventArgs(figure.Id, coef);
+            UpgradeButtonClick?.Invoke(args);
         }
 
-        /// <summary>
-        /// Метод выбора фигурки на улучшение
-        /// </summary>
-        public void UpgradeFigureMenu()
-        {
-            Console.Clear();
-            Console.WriteLine("Выберите фигурку для улучшения");
-            ConsoleMenu.ShowAllFigure(logic, logic.GetData().ReadGroupList()[0]);
-            int num = validate.FigureIndexValid();
-
-            Figure figure = logic.ReadFigures().Find(i => i.Id == num);
-
-            Upgrade(figure);
-            
-
-        }
     }
 }

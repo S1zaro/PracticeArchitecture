@@ -21,6 +21,8 @@ namespace BusinessLogic
                     return Repository.ReadAll().GroupBy(i => i.Series).OrderBy(g => g.Key).ToDictionary(k => k.Key, k => k.ToList());
                 case "Персонаж":
                     return Repository.ReadAll().GroupBy(i => i.Character).OrderBy(g => g.Key).ToDictionary(k => k.Key, k => k.ToList());
+                case "":
+                    return Repository.ReadAll().GroupBy(i => i.Id.ToString()).OrderBy(g => g.Key).ToDictionary(k => k.Key, k => k.ToList());
                 default:
                     throw new ArgumentException();
             }

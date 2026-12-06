@@ -4,12 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Model;
+using Shared;
 
 namespace BusinessLogic
 {
     public interface ILogic<T> where T : class
     {
-        event Action<IEnumerable<T>> DataChanged;
+        event Action<EntityEventArgs> DataChanged;
 
         /// <summary>
         /// Метод возвращающий конфиг с данными для фигурок
@@ -18,6 +19,12 @@ namespace BusinessLogic
         FigureLogicData GetData();
 
 
+        /// <summary>
+        /// Метод находящий объект по ID
+        /// </summary>
+        /// <param name="id">Id объекта</param>
+        /// <returns>объект</returns>
+        Figure FindById(int id);
 
         /// <summary>
         /// Метод возращающий список всех объектов
@@ -25,16 +32,11 @@ namespace BusinessLogic
         /// <returns>список объектов</returns>
         List<Figure> ReadFigures();
 
-
         /// <summary>
-        /// Метод добавления новых фигурок
+        /// Метод добавления фигурки
         /// </summary>
-        /// <param name="name">Название фигурки</param>
-        /// <param name="universe">Вселенная фигурки</param>
-        /// <param name="series">Серия фигурки</param>
-        /// <param name="character">Имя персонажа-фигурки</param>
-        /// <param name="price">Цена</param>
-        void FigureAdd(string name, string universe, string series, string character);
+        /// <param name="entity">экземпляр фигурки на добавление</param>
+        void FigureAdd(Figure entity);
 
         /// <summary>
         /// Метод удаления фигурки
@@ -42,16 +44,11 @@ namespace BusinessLogic
         /// <param name="number">Id фигурки</param>
         void FigureRemove(int number);
 
-
         /// <summary>
         /// Метод изменения фигурки
         /// </summary>
-        /// <param name="newName">Новое имя фигурки</param>
-        /// <param name="newUniverse">Новая вселенная фигурки</param>
-        /// <param name="newSeries">Новая серия фигурки</param>
-        /// <param name="newCharacter">Новое имя персонажа фигурки</param>
-        /// <param name="newPrice">Новая цена фигурки</param>
-        void FigureUpdate(int Id, string newName, string newUniverse, string newSeries, string newCharacter, decimal newPrice);
+        /// <param name="figure">измененая фигурка</param>
+        void FigureUpdate(Figure figure);
 
 
         /// <summary>

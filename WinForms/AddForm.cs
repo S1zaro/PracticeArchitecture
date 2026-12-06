@@ -5,16 +5,18 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using BusinessLogic;
+using Shared;
 
 namespace WinForms
 {
-    public partial class AddForm : Form
+    public partial class AddForm : Form, IView
     {
 
-
-        private ILogic logic;
-        public AddForm(ILogic logic)
+        public event Action AddDataEvent;
+        
+        public event Action DeleteDataEvent;
+        public void RedrawForm(EntityEventArgs);
+        public AddForm()
         {
             this.logic = logic;
             InitializeComponent();

@@ -1,61 +1,49 @@
-﻿using BusinessLogic;
-using Model;
+﻿using Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace ConsoleApp
 {
-    public class AddConsole
+    public class AddConsole : IAddView
     {
-        private ILogic logic;
-        private ConsoleValidate validate;
-        public AddConsole(ILogic logic, ConsoleValidate validate )
+        DataDTO Data;
+        public event Action<EntityEventArgs> AddButtonClick;
+        public AddConsole(DataDTO data)
         {
-            this.logic = logic;
-            this.validate = validate;
+            Data = data;
         }
 
-        /// <summary>
-        /// Метод добавляющий фигурку
-        /// </summary>
-        /// <param name="figure">фигурка на добавление</param>
-        public void AddFigure(Figure figure)
+        public void ShowError(string message)
         {
-            while (true)
-            {
-                try
-                {
-                    logic.FigureAdd(figure.Name, figure.Universe, figure.Series, figure.Character);
-                    return;
-                }
-                catch (ArgumentException)
-                {
-                    figure.Name = validate.StringValid("Имя занято, повторите: ");
-                }
-
-            }
+            Console.WriteLine(message);
+            Thread.Sleep(1000);
+            OpenView();
         }
+        public void CloseView()
+        {
+            Console.Clear();
+        }
+        
 
-        /// <summary>
-        /// Метод ввода данных фигурки на добавление
-        /// </summary>
-        public void AddFigureMenu()
+        public void OpenView()
         {
             Console.Clear();
             Console.WriteLine("Создание новой фигурки:");
 
-            string name = validate.StringValid("Впишите название фигурки:");
+            string name = ConsoleValidate.StringValid("Впишите название фигурки:");
 
-            string universe = logic.GetData().ReadUniverse()[validate.UniverseIndexValid()];
+            string universe = Data.UniverseList[ConsoleValidate.UniverseIndexValid(Data)];
 
-            string series = validate.StringValid("Впишите серию фигурки:");
+            string series = ConsoleValidate.StringValid("Впишите серию фигурки:");
 
-            string character = validate.StringValid("Впишите персонажа фигурки:");
+            string character = ConsoleValidate.StringValid("Впишите персонажа фигурки:");
 
-            AddFigure(new Figure(name, universe, series, character, 0));
+            EntityEventArgs figure = new EntityEventArgs(name, universe, series, character);
+            AddButtonClick?.Invoke(figure);
         }
 
     }

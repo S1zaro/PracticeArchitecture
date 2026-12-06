@@ -90,10 +90,8 @@
     <Compile Include="AddConsole.cs" />
     <Compile Include="ConsoleMenu.cs" />
     <Compile Include="ConsoleValidate.cs" />
-    <Compile Include="DeleteConsole.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SumCollectionConsole.cs" />
     <Compile Include="UpdateConsole.cs" />
     <Compile Include="UpgradeConsole.cs" />
   </ItemGroup>
@@ -102,13 +100,9 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\BusinessLogic\BusinessLogic.csproj">
-      <Project>{7a7d6216-b134-4fa7-801e-2bf226688b11}</Project>
-      <Name>BusinessLogic</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Model\Model.csproj">
-      <Project>{4cdf526a-ca5e-4363-bd22-1255bdbb15b0}</Project>
-      <Name>Model</Name>
+    <ProjectReference Include="..\Shared\Shared.csproj">
+      <Project>{f4f13f1e-17c9-4f28-99d1-39c6032027ed}</Project>
+      <Name>Shared</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

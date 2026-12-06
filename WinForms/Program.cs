@@ -14,4 +14,13 @@ namespace WinForms
             Application.Run(new MainForm());
         }
     }
+
+    public class Starter
+    {
+        public static void StartForm(Form form)
+        {
+            ApplicationConfiguration.Initialize();
+            Application.Run(form);
+        }
+    }
 }
