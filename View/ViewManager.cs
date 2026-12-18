@@ -52,6 +52,7 @@ namespace View
         {
             BaseView view = V_VM_Comparator[vm];
             view.Close();
+            V_VM_Comparator.Remove(vm);
         }
     }
 }
