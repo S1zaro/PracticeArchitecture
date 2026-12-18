@@ -59,7 +59,7 @@ namespace BusinessLogic
                 List<FigureDTO> figures = new List<FigureDTO>();
                 foreach (var f in i.Value)
                 {
-                    figures.Add(new FigureDTO(f.Id, f.Name, f.Universe, f.Series, f.Character, f.Price));
+                    figures.Add(new FigureDTO(f.Id, f.Name, f.Universe, f.Series, f.Character, f.Price, ""));
 
                 }
                 listDTO.Add(i.Key, figures);
@@ -133,7 +133,7 @@ namespace BusinessLogic
                 List<FigureDTO> figures = new List<FigureDTO>();
                 foreach (var f in i.Value)
                 {
-                    figures.Add(new FigureDTO(f.Id, f.Name, f.Universe, f.Series, f.Character, f.Price));
+                    figures.Add(new FigureDTO(f.Id, f.Name, f.Universe, f.Series, f.Character, f.Price, ""));
 
                 }
                 listDTO.Add(i.Key, figures);

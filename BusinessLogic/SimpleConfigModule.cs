@@ -8,6 +8,7 @@ using DataAccessLayer;
 using Model;
 using Ninject.Modules;
 using WindowsForms;
+using Shared;
 using System.Windows.Forms;
 
 namespace BusinessLogic

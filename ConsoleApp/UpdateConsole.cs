@@ -33,7 +33,7 @@ namespace ConsoleApp
 
         public void OpenView()
         {
-            FigureDTO figure = new FigureDTO(Data.Figure.Id, Data.Figure.Name, Data.Figure.Universe, Data.Figure.Series, Data.Figure.Character, Data.Figure.Price);
+            FigureDTO figure = new FigureDTO(Data.Figure.Id, Data.Figure.Name, Data.Figure.Universe, Data.Figure.Series, Data.Figure.Character, Data.Figure.Price,"");
             ConsoleMenu.UpdateMenu(figure);
             Console.Write("Ваш выбор: ");
             string ans = Console.ReadLine();

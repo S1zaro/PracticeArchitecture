@@ -30,7 +30,7 @@ namespace BusinessLogic
 
         public Dictionary<string, decimal> SumCollectionFigureBusiness()
         {
-            Dictionary<string, decimal> sumDic = Repository.ReadAll().ToList().GroupBy(i => i.Universe).ToDictionary(k => k.Key, k => k.Sum(s => s.Price));
+            Dictionary<string, decimal> sumDic = Repository.ReadAll().ToList().Where(i=>i.Universe != null).GroupBy(i => i.Universe).ToDictionary(k => k.Key, k => k.Sum(s => s.Price));
             foreach (string univ in Data.ReadUniverse())
             {
                 if (!sumDic.ContainsKey(univ))

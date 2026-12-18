@@ -60,7 +60,7 @@ namespace Presenter
 
         private void UpdateEvent(EntityEventArgs entity)
         {
-            FigureDTO figureDTO = new FigureDTO(entity.Id,entity.Name,entity.Universe,entity.Series,entity.Character,entity.Price);
+            FigureDTO figureDTO = new FigureDTO(entity.Id,entity.Name,entity.Universe,entity.Series,entity.Character,entity.Price,"");
             DataDTO dataDTO = new DataDTO(figureDTO, entity.list);
             IUpdateView form = view.OpenUpdateView(dataDTO);
             FigureUpdatePresenter updatePresenter = new FigureUpdatePresenter(form, logic);
