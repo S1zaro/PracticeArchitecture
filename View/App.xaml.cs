@@ -13,6 +13,10 @@ namespace View
     /// </summary>
     public partial class App : Application
     {
-        ViewManager viewManager = new ViewManager();
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+            ViewManager viewManager = new ViewManager();
+        }
     }
 }
